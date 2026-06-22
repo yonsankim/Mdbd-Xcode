@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Mdbd Instagram Collector",
+  "version": "0.9.2",
+  "description": "Collect selected Instagram media URLs into local Mdbd manifests.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mdbd folder setup"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["webRequest", "nativeMessaging", "storage", "tabs"],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["capture-shell.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["media-observer.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

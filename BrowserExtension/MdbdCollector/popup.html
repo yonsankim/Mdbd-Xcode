@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Mdbd helper</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>Mdbd Collector</h1>
+      <div class="folder-status" id="folderStatus" data-state="checking">
+        <span class="status-dot" aria-hidden="true"></span>
+        <p id="status">Connecting to the local Mdbd helper...</p>
+      </div>
+      <button id="retryHelper" type="button">Reconnect Helper</button>
+      <small>The native helper writes directly to the configured Mdbd folder without browser permission prompts.</small>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
