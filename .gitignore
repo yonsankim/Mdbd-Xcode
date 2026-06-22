@@ -1,0 +1,25 @@
+# Downloaded media
+*.avif
+*.gif
+*.heic
+*.jpeg
+*.jpg
+*.m4v
+*.mov
+*.mp4
+*.png
+*.webp
+
+# Download and collection directories
+Instagram Posts/
+Downloads/
+
+# Xcode build and user state
+.build/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store
